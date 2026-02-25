@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ana Lívia ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+background:linear-gradient(135deg,#ff4d88,#ff99cc);
+color:white;
+overflow:hidden;
+}
+
+.hidden{display:none;}
+
+#lock{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+input{
+padding:10px;
+border-radius:20px;
+border:none;
+text-align:center;
+}
+
+button{
+margin-top:10px;
+padding:10px 20px;
+border:none;
+border-radius:20px;
+background:white;
+color:#ff4d88;
+font-weight:bold;
+}
+
+#app{
+padding:20px;
+}
+
+.galeria img{
+width:90px;
+height:90px;
+object-fit:cover;
+border-radius:15px;
+margin:5px;
+}
+
+#carta{
+margin-top:20px;
+font-size:18px;
+max-width:90%;
+margin-left:auto;
+margin-right:auto;
+opacity:0;
+animation:fade 4s forwards;
+animation-delay:1s;
+}
+
+@keyframes fade{
+to{opacity:1;}
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+</style>
+</head>
+<body>
+
+<div id="lock">
+<h2>Digite nossa data 💖</h2>
+<input type="password" id="senha" placeholder="DDMMAA">
+<button onclick="entrar()">Entrar</button>
+</div>
+
+<div id="app" class="hidden">
+
+<canvas id="hearts"></canvas>
+
+<h1>Ana Lívia ❤️</h1>
+<h3>Estamos juntos há:</h3>
+<p id="dias"></p>
+
+<div class="galeria">
+<img src="foto1.jpg">
+<img src="foto2.jpg">
+<img src="foto3.jpg">
+</div>
+
+
+<button onclick="tocar()">Tocar nossa música 🎵</button>
+
+<div id="carta">
+  
+Meu amor
+
+desde 22/05/2024 minha vida ganhou cor, cheiro bom e sentido.
+Você é meu sorriso diário, meu abraço favorito
+e meu inevitável para sempre.
+Eu so tenho uma crtza na vida, e essa crtza e que te amarei para sempre.
+Eu te amo mais do que palavras conseguem explicar. ❤️
+</div>
+
+<button onclick="alert('Eu te amo Ana Lívia ❤️ Agradeço todos os dias por ter vc cmg')">
+  Clique aqui meu amor 💖
+</button>
+
+<audio id="musica" loop>
+<source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<script>
+function entrar(){
+if(document.getElementById("senha").value==="220524"){
+document.getElementById("lock").style.display="none";
+document.getElementById("app").classList.remove("hidden");
+contador();
+coracoes();
+}else{
+alert("Senha errada 😢");
+}
+}
+
+function contador(){
+let inicio=new Date(2024,4,22);
+let hoje=new Date();
+let diff=hoje-inicio;
+let dias=Math.floor(diff/(1000*60*60*24));
+document.getElementById("dias").innerText=dias+" dias 💕";
+}
+
+function tocar(){
+document.getElementById("musica").play();
+}
+
+function coracoes(){
+let canvas=document.getElementById("hearts");
+let ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let h=[];
+for(let i=0;i<40;i++){
+h.push({x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*6+4,
+s:Math.random()*1+0.5});
+}
+
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="rgba(255,255,255,0.7)";
+h.forEach(o=>{
+ctx.beginPath();
+ctx.arc(o.x,o.y,o.r,0,Math.PI*2);
+ctx.fill();
+o.y-=o.s;
+if(o.y<0)o.y=canvas.height;
+});
+requestAnimationFrame(draw);
+}
+draw();
+}
+</script>
+
+</body>
+</html>
